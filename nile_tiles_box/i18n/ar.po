@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: nile_tiles_box
+#: model:ir.model.fields,field_description:nile_tiles_box.field_nile_tiles_estimate__boxes
+msgid "Boxes"
+msgstr "الكراتين"
+
+#. module: nile_tiles_box
+#: model:ir.actions.act_window,name:nile_tiles_box.nile_tiles_estimate_action
+#: model:ir.ui.menu,name:nile_tiles_box.nile_tiles_estimate_menu
+msgid "Tile Estimates"
+msgstr "تقديرات البلاط"

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="nile_tiles_estimate_view_list" model="ir.ui.view">
+        <field name="name">nile.tiles.estimate.list</field>
+        <field name="model">nile.tiles.estimate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="area"/>
+                <field name="box_area"/>
+                <field name="boxes"/>
+            </list>
+        </field>
+    </record>
+    <record id="nile_tiles_estimate_view_form" model="ir.ui.view">
+        <field name="name">nile.tiles.estimate.form</field>
+        <field name="model">nile.tiles.estimate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="area"/>
+                        <field name="box_area"/>
+                        <field name="boxes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="nile_tiles_estimate_action" model="ir.actions.act_window">
+        <field name="name">Tile Estimates</field>
+        <field name="res_model">nile.tiles.estimate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="nile_tiles_menu_root" name="Nile Tiles"/>
+    <menuitem id="nile_tiles_estimate_menu" name="Tile Estimates" parent="nile_tiles_menu_root" action="nile_tiles_estimate_action"/>
+</odoo>
