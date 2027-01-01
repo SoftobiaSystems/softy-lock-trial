@@ -1,4 +1,8 @@
 from odoo import api, fields, models
+from odoo.tools import float_round
+
+# Share of the area added for waste (cutting and breakage), the same for every estimate.
+WASTE_RATE = 0.05
 
 
 class NileTilesEstimate(models.Model):
@@ -13,4 +17,8 @@ class NileTilesEstimate(models.Model):
     @api.depends('area', 'box_area')
     def _compute_boxes(self):
         for estimate in self:
-            estimate.boxes = int(estimate.area / estimate.box_area) if estimate.box_area else 0
+            if not estimate.box_area:
+                estimate.boxes = 0
+                continue
+            area_with_waste = estimate.area * (1 + WASTE_RATE)
+            estimate.boxes = int(float_round(area_with_waste / estimate.box_area, precision_digits=0, rounding_method='UP'))
