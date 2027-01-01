@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.tools import float_round
 
 
 class NileTilesEstimate(models.Model):
@@ -13,4 +14,10 @@ class NileTilesEstimate(models.Model):
     @api.depends('area', 'box_area')
     def _compute_boxes(self):
         for estimate in self:
-            estimate.boxes = int(estimate.area / estimate.box_area) if estimate.box_area else 0
+            if not estimate.box_area:
+                estimate.boxes = 0
+                continue
+            # A box is never sold open, so a started box counts as a full one. float_round
+            # ignores the tiny remainder a division can leave, where math.ceil would add a box.
+            quotient = estimate.area / estimate.box_area
+            estimate.boxes = int(float_round(quotient, precision_digits=0, rounding_method='UP'))
